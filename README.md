@@ -6,12 +6,12 @@ It starts with one hum. Tap the zero, earn resonance, and buy a voice. Every voi
 
 - **Ten voices**, from a low hum to a full choir
 - **Five movements**, each with its own colors, chords and way to earn
-- **A mixer**, so you can write the parts yourself and trade songs with a code
+- **A mixer**, so you can write the parts yourself and share your song in a comment
 - **Hours of play**, with earnings while you're away
 
 ### Zero samples
 
-There are no recordings and no images in the game. Every sound is made live from oscillators and noise, and everything on the screen is drawn from text. The whole game is one file, [`index.html`](index.html), about 50 KB.
+There are no recordings and no images in the game. Every sound is made live from oscillators and noise, and everything on the screen is drawn from text. The whole game is one file, [`index.html`](index.html), about 60 KB.
 
 ### Keep it on your phone
 
