@@ -11,11 +11,11 @@ It starts with one hum. Tap the zero, earn resonance, and buy a voice. Every voi
 
 ### Zero samples
 
-There are no recordings and no images in the game. Every sound is made live from oscillators and noise, and everything on the screen is drawn from text. The whole game is one file, [`index.html`](index.html), under 50 KB.
+There are no recordings and no images in the game. Every sound is made live from oscillators and noise, and everything on the screen is drawn from text. The whole game is one file, [`index.html`](index.html), about 50 KB.
 
 ### Keep it on your phone
 
-Open the link, then choose **Add to Home screen** in your browser's menu. Progress saves in that browser. To move it, copy the save code from the **More** tab.
+Play for a minute and tap **Install** when it appears. Your song comes with you, even from inside Instagram, and your income goes up by a quarter. You can also find it in the **More** tab. Hum then opens full screen and works offline.
 
 ---
 

@@ -3,7 +3,7 @@
 <title>Hum</title>
 <meta name="description" content="A tiny idle game that builds a song. Every sound is made live by code. Free to play in your browser.">
 <meta property="og:title" content="Hum"><meta property="og:description" content="A tiny game that builds a song. Start with one hum."><meta property="og:type" content="website"><meta property="og:url" content="https://jeranaias.github.io/hum/"><meta property="og:image" content="https://jeranaias.github.io/hum/preview.png"><meta name="twitter:card" content="summary_large_image">
-<link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#3a0f2b"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#3a0f2b"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Hum">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&family=Syne:wght@700;800&display=swap">
 <style>
@@ -31,7 +31,7 @@ h1{font:800 20px/1.2 Syne,sans-serif;margin:0 0 6px}
 #tabs button[aria-selected=true]{opacity:1;background:var(--lift)}
 #tabs button.dot::after{content:"";position:absolute;top:8px;right:8px;width:8px;height:8px;border-radius:50%;background:var(--hot)}
 #body{overflow-y:auto;overscroll-behavior:contain;padding:10px max(12px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
-#body section[hidden],#tabs[hidden],#tabs button[hidden],.seg[hidden]{display:none}#panel{align-content:stretch}#tabs[hidden]+#body{grid-row:1/3}#l-upgrades .row{border:2px dashed var(--dim);margin-bottom:10px}#l-upgrades .row.on{border:2px solid var(--hot)}#l-upgrades i{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#body section[hidden],#tabs[hidden],#tabs button[hidden],.seg[hidden]{display:none}#panel{align-content:stretch}#tabs[hidden]+#body{grid-row:1/3}#l-home .row{background:var(--ink);color:var(--on);opacity:1;margin-bottom:10px}#l-home .row i{color:inherit}#l-home .row .d{background:var(--hot);color:var(--on)}#app.early{grid-template-rows:minmax(0,62fr) minmax(0,38fr)}@media(min-width:760px),(max-height:480px) and (orientation:landscape){#app.early{grid-template-rows:minmax(0,1fr)}}#dlg ol{margin:0 0 14px;padding-left:1.3em}#dlg li{margin:8px 0;font-size:18px;font-weight:600}#l-upgrades .row{border:2px dashed var(--dim);margin-bottom:10px}#l-upgrades .row.on{border:2px solid var(--hot)}#l-upgrades i{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 h2{font:700 20px/1.15 Syne,sans-serif;margin:18px 4px 6px}h2:first-child{margin-top:6px}
 p{margin:4px 4px 10px;color:var(--ink);max-width:62ch}
 .seg{display:flex;gap:6px;margin-bottom:8px}
@@ -69,7 +69,7 @@ a{color:inherit;font-weight:700}
 <div id="side"><button id="snd">Sound on</button><div id="mv"></div><div id="hv"></div></div></div>
 <div id="tick" aria-live="polite">Tap the zero.</div></div>
 <div id="panel"><div id="tabs" role="tablist"></div><div id="body">
-<section id="s-voices"><div id="l-upgrades"></div><div class="seg" id="bulk"></div><div id="l-voices"></div></section>
+<section id="s-voices"><div id="l-home"></div><div id="l-upgrades"></div><div class="seg" id="bulk"></div><div id="l-voices"></div></section>
 <section id="s-key" hidden><h2>Change key</h2><p id="keytxt"></p><div class="acts"><button class="act hot" id="modbtn"></button></div>
 <h2 id="mvh"></h2><p id="mvt"></p><div class="meter"><u id="mvb"></u></div><div class="acts"><button class="act hot" id="mvbtn">Finish the movement</button></div>
 <h2>Harmonics</h2><p id="hnote"></p><div id="l-tree"></div></section>
@@ -80,7 +80,7 @@ a{color:inherit;font-weight:700}
 <section id="s-more" hidden><h2>Etudes</h2><p id="etnote"></p><div id="l-etudes"></div><h2 id="achh"></h2><div id="l-ach"></div>
 <h2>Your numbers</h2><p id="stats"></p>
 <h2>Settings</h2><label for="mvol">Master<input id="mvol" type="range" min="0" max="1" step=".02"></label>
-<div class="acts"><button class="act" id="autov"></button><button class="act" id="autou"></button></div>
+<div class="acts"><button class="act hot" id="homebtn" hidden>Install Hum on this phone</button><button class="act" id="autov"></button><button class="act" id="autou"></button></div>
 <p>No sound on an iPhone? Check the silent switch. The game saves in this browser only, so copy a save code before switching phones.</p>
 <textarea id="save" aria-label="Save code" spellcheck="false"></textarea><div class="acts"><button class="act" id="savecopy">Copy save</button><button class="act" id="saveload">Load save</button><button class="act" id="wipe">Start over</button></div>
 <p>Every sound is made live by math. No recordings, no samples. By <a href="https://www.instagram.com/zerosamplesai" target="_blank" rel="noopener">Zero Samples AI</a>.</p></section>
@@ -117,7 +117,7 @@ const A=[];V.forEach((v,i)=>[1,50,150].forEach((k,j)=>A.push(['a'+i+j,['First ',
 [[1,'New key'],[10,'Restless'],[40,'All twelve and round again']].forEach((a,j)=>A.push(['k'+j,a[1],'Change key '+a[0]+' times',S=>S.mods>=a[0]]));
 M.forEach((m,j)=>A.push(['m'+j,m[0],'Finish '+m[0],S=>S.m>j]));
 const fresh=()=>({v:1,r:0,run:0,all:0,n:Array(N).fill(0),u:{},h:0,ht:0,tree:{},m:0,perks:[],mods:0,taps:0,best:0,words:0,echo:0,ach:{},et:{},e:null,play:0,runT:0,heat:0,solo:[],buff:{},t:Date.now(),
- seed:V.map((_,i)=>i*7+3),pat:null,vol:Array(N).fill(1),mute:Array(N).fill(false),bpm:88,mvol:.8,snd:true,arr:true,av:true,au:true,seen:{},fin:0});
+ seed:V.map((_,i)=>i*7+3),pat:null,vol:Array(N).fill(1),mute:Array(N).fill(false),bpm:88,mvol:.8,snd:true,arr:true,av:true,au:true,seen:{},fin:0,home:0});
 const lv=(S,k)=>S.tree[k]||0,perk=(S,k)=>S.perks.includes(k);
 const growth=S=>(S.e==='presto'?1.21:1.15)-.004*lv(S,'cheap');
 const open=(S,i)=>!(S.e==='trio'&&i>2)&&(i<1||S.n[i-1]>0||S.n[i]>0);
@@ -127,7 +127,7 @@ const miles=n=>{let k=0;while(k<MILE.length&&n>=MILE[k])k++;return k};
 const has=(S,p)=>U.reduce((a,u)=>a+(u.id[0]===p&&S.u[u.id]?1:0),0);
 const tide=S=>S.m>0?1+(1-Math.cos(S.play*Math.PI/60)):1;
 function global(S){let g=Math.pow(1.6,has(S,'g'))*Math.pow(1.4,lv(S,'amp'))*Math.pow(3,Math.min(S.m,5))*(1+.02*Object.keys(S.ach).length);
- if(!S.e)g*=1+.03*S.ht;if(perk(S,'cresc'))g*=4;for(const e of E)if(S.et[e[0]])g*=e[0]==='bare'?2:1.5;
+ if(!S.e)g*=1+.03*S.ht;if(perk(S,'cresc'))g*=4;if(S.home)g*=1.25;for(const e of E)if(S.et[e[0]])g*=e[0]==='bare'?2:1.5;
  if(S.m>1)g*=1+4*S.heat;if(S.m>3)g*=1+.05*S.echo;return g*tide(S)*(S.buff.encore>0?7:1)}
 function vprod(S,i){let p=V[i][2]*S.n[i]*Math.pow(2+.12*lv(S,'mile'),miles(S.n[i]));for(let k=0;k<4;k++)if(S.u['v'+i+k])p*=3;if(S.m>2&&S.solo.includes(i))p*=10;return p}
 const rps=S=>{let p=0;for(let i=0;i<N;i++)if(S.n[i]&&!(S.e==='trio'&&i>2))p+=vprod(S,i);return p*global(S)};
@@ -213,11 +213,32 @@ function look(){C=PAL[S.m%5];['bg','lift','ink','dim','hot','on'].forEach((k,i)=
 const say=(()=>{let to;return(t,k)=>{if(k){if(S.seen[k])return;S.seen[k]=1}$('tick').textContent=t;clearTimeout(to);to=setTimeout(()=>$('tick').textContent='',7000)}})();
 /* saving */
 const pack=()=>{S.t=Date.now();return JSON.stringify(S)};
-let dead=0;const save=()=>{if(!dead)try{localStorage.setItem(KEY,pack())}catch(e){}};
+let dead=0;const save=()=>{if(!dead)try{localStorage.setItem(KEY,pack())}catch(e){}carry()};
 function adopt(o){if(!o||!Array.isArray(o.n)||o.n.length!==N||typeof o.r!=='number')return 0;S=Object.assign(fresh(),o);if(!S.pat)S.pat=S.seed.map((x,i)=>genPat(i,x));look();syn&&syn.key(S.m,S.mods);return 1}
 function away(sec){if(sec<60)return;const s=Math.min(sec,awayCap(S)),b=S.buff,h=S.heat;S.buff={};S.heat=0;const x=rps(S)/tide(S)*(S.m?2:1)*s*awayEff(S);S.buff=b;S.heat=h;if(x<1)return;earn(S,x);
  ask('The song kept playing','You were gone '+dur(sec)+'. It earned '+fmt(x)+' resonance without you.',[['Welcome back',()=>{},1]])}
 function ask(h,p,acts){const d=$('dlg');d.textContent='';const a=document.createElement('h2');a.textContent=h;const b=document.createElement('p');b.textContent=p;b.style.whiteSpace='pre-line';const c=document.createElement('div');c.className='acts';acts.forEach(x=>{const k=document.createElement('button');k.className='act'+(x[2]?' hot':'');k.textContent=x[0];k.onclick=()=>{d.close();x[1]()};c.append(k)});d.append(a,b,c);if(!d.open)d.showModal()}
+/* Getting the game onto the phone. Social apps open links in their own browser, which can't install and forgets the save, so the song travels in the address. */
+const UA=navigator.userAgent,HOSTED=/\.github\.io$/.test(location.hostname),AND=/Android/i.test(UA),IOS=/iPhone|iPad|iPod/.test(UA)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),
+ INAPP=/Instagram|FBAN|FBAV|FB_IAB|Barcelona|TikTok|musical_ly|BytedanceWebview|Snapchat|Pinterest|LinkedInApp|; wv\)/i.test(UA)||(IOS&&!/Safari\//.test(UA)),
+ HOME=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+let offer=null,carrying=0;
+if(IOS)document.querySelector('link[rel=manifest]')?.remove(); // so an iPhone icon keeps the address, and the song in it
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();offer=e});addEventListener('appinstalled',()=>{S.seen.inst=1;offer=null;say('Installed. Open Hum from your apps for ×1.25 income.')});
+const canHome=()=>HOSTED&&!HOME&&!S.seen.inst&&(AND||IOS||!!offer);
+const code=()=>btoa(pack()).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+function carry(){if(carrying&&(INAPP||IOS))try{history.replaceState(null,'','?s='+code())}catch(e){}}
+function arrive(){const q=new URLSearchParams(location.search).get('s');if(!q)return 0;let o=null,ok=0;try{o=JSON.parse(atob(q.replace(/-/g,'+').replace(/_/g,'/')))}catch(e){}
+ try{const was=+localStorage.getItem(KEY+'-in')||0,cur=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&o.t>was&&(!cur||o.all>cur.all)&&adopt(o)){ok=1;save()}if(o&&o.t>was)localStorage.setItem(KEY+'-in',o.t)}catch(e){}
+ if(!INAPP)try{history.replaceState(null,'',location.pathname)}catch(e){}return ok}
+function steps(h,p,li,acts){ask(h,p,acts);const l=document.createElement('ol');li.forEach(t=>{const x=document.createElement('li');x.textContent=t;l.append(x)});$('dlg').querySelector('.acts').before(l)}
+function goHome(){carrying=1;save();carry();const later=['Later',()=>{}];
+ if(INAPP&&AND)return ask('Take Hum home','Your song comes with you. Hum opens in Chrome, where you can install it.',[['Open in Chrome',()=>{const u=location.host+location.pathname+'?s='+code();location.href='intent://'+u+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent('https://'+u)+';end';
+   setTimeout(()=>{if(!document.hidden)steps('Do it from the menu','Your song still comes with you.',['Tap the three dots at the top right','Tap Open in Chrome, or Open in browser'],[['Got it',()=>{},1]])},1800)},1],later]);
+ if(INAPP)return steps('Take Hum home','Your song comes with you.',['Tap the three dots at the top right','Tap Open in external browser','In Safari, tap Share, then Add to Home Screen'],[['Got it',()=>{},1]]);
+ if(offer){const o=offer;offer=null;o.prompt();o.userChoice.then(c=>{if(c.outcome!=='accepted')say('No problem. It’s in the More tab when you want it.')});return}
+ if(IOS)return steps('Put Hum on your phone','Your song comes with you.',['Tap Share, the square with an arrow','Scroll down and tap Add to Home Screen','Tap Add'],[['Got it',()=>{},1]]);
+ steps('Put Hum on your phone','It takes about five seconds.',['Tap the three dots at the top right','Scroll down to Install and create shortcut, or Add to Home screen','Tap Install'],[['Got it',()=>{},1]])}
 /* clock and audio */
 const fresh4=Array(N).fill(0);
 let step=0,nextT=0,beat0=0;const seenQ=[],now=()=>syn&&syn.ac.state==='running'?syn.ac.currentTime-(syn.ac.outputLatency||0):performance.now()/1000;
@@ -295,6 +316,7 @@ const copy=(ta,txt)=>{ta.value=txt;const ok=()=>say('Copied.'),no=()=>{ta.focus(
 $('songcopy').onclick=()=>copy($('song'),[S.bpm,...S.pat,...S.seed].map(x=>x.toString(36)).join('.'));
 $('songload').onclick=()=>{const a=$('song').value.trim().split('.').map(x=>parseInt(x,36));if(a.length!==21||a.some(x=>!(x>=0))||a[0]<60||a[0]>140)return say('That isn’t a song code.');S.bpm=a[0];S.pat=a.slice(1,11).map(x=>x&65535);S.seed=a.slice(11).map(x=>x|0);syn&&syn.mix(S);say('Playing it now.');ui()};
 /* more */
+$('homebtn').onclick=goHome;$('l-home').onclick=e=>{if(e.target.closest('.row'))goHome()};
 $('snd').onclick=()=>{S.snd=syn?!S.snd:true;wake();syn&&syn.mix(S);ui()};$('autov').onclick=()=>{S.av=!S.av;ui()};$('autou').onclick=()=>{S.au=!S.au;ui()};
 $('savecopy').onclick=()=>copy($('save'),btoa(pack()));$('saveload').onclick=()=>{let o=null;try{o=JSON.parse(atob($('save').value.trim()))}catch(e){}if(!o||!Array.isArray(o.n))return say('That isn’t a save code.');ask('Load this save?','It replaces the game you have now.',[['Load it',()=>{if(adopt(o)){save();ui()}else say('That isn’t a save code.')},1],['Cancel',()=>{}]])};
 $('wipe').onclick=()=>ask('Start over?','This erases everything: every voice, movement and gift.',[['Erase it all',()=>{adopt(fresh());combo=0;save();ui();say('Tap the zero.')}],['Keep my song',()=>{},1]]);
@@ -303,7 +325,7 @@ function ui(){const R=rps(S);txt('r',fmt(S.r));txt('rate',fmt(R)+' resonance a s
  txt('buffs',[S.buff.encore&&'Encore ×7, '+Math.ceil(S.buff.encore)+'s',S.buff.tutti&&'Tutti ×10, '+Math.ceil(S.buff.tutti)+'s',combo>1&&combo+' in a row',S.m>1&&S.heat>.05&&'Heat ×'+(1+4*S.heat).toFixed(1),S.e&&E.find(x=>x[0]===S.e)[1]+' '+Math.floor(100*Math.min(1,Math.log10(S.run+1)/Math.log10(E.find(x=>x[0]===S.e)[3])))+'%'].filter(Boolean).join(' · '));
  txt('mv',mname(S.m)+(S.m?', tide ×'+tide(S).toFixed(1):''));txt('hv',S.ht?fmt(S.h)+' harmonics':'');const live=syn&&S.snd;txt('snd',live?'Mute':'Sound on');
  const g=gain(S),ups=upList();const vt=TABS.filter(x=>shown(x[0]));$('tabs').hidden=vt.length<2;if(!vt.some(x=>x[0]===tab))tab='voices';if(vt.length>1)say('You can shape the song now. Open the Mixer.','mx');TABS.forEach(([k])=>{const b=$('t-'+k);b.hidden=!shown(k);b.setAttribute('aria-selected',k===tab);$('s-'+k).hidden=k!==tab;const dot=k==='key'?S.ht>=goal(S)||g>0&&g>=Math.max(3,S.ht*.5):false;b.classList.toggle('dot',dot)});
- if(tab==='voices'){const u=ups[0];if(u||Object.keys(S.u).length)S.seen.up=1;$('bulk').hidden=!(S.mods||S.m||S.n.some(n=>n>=10));list($('l-upgrades'),!S.seen.up?[]:[u?{id:u.id,a:u.n,b:u.d+(ups.length>1?', '+(ups.length-1)+' more waiting':''),d:fmt(u.c),on:u.c<=S.r}:{id:'none',a:'Upgrades',b:'Keep adding voices to find the next one',on:0}]);[...$('bulk').children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.k===bulk));const it=[];for(let i=0;i<N;i++)if(open(S,i)){const n=S.n[i],k=bulk||Math.max(1,maxBuy(S,i)),c=cost(S,i,k),m=miles(n),lo=m?MILE[m-1]:0,hi=MILE[m];it.push({id:''+i,a:V[i][0][0].toUpperCase()+V[i][0].slice(1)+(n?' '+n:''),b:n?fmt(vprod(S,i)*global(S))+' a second'+(hi?', doubles at '+hi:''):V[i][3],d:(k>1?'+'+k+' for ':'')+fmt(c),on:c<=S.r,p:hi?(n-lo)/(hi-lo):1})}list($('l-voices'),it)}
+ $('app').classList.toggle('early',vt.length<2);if(tab==='voices'){list($('l-home'),canHome()&&(S.n[1]>0||S.seen.moved)?[{id:'home',a:INAPP?'Take Hum home':'Put Hum on your phone',b:'Free. All income ×1.25, for good',d:'Install',on:1}]:[]);const u=ups[0];if(u||Object.keys(S.u).length)S.seen.up=1;$('bulk').hidden=!(S.mods||S.m||S.n.some(n=>n>=10));list($('l-upgrades'),!S.seen.up?[]:[u?{id:u.id,a:u.n,b:u.d+(ups.length>1?', '+(ups.length-1)+' more waiting':''),d:fmt(u.c),on:u.c<=S.r}:{id:'none',a:'Upgrades',b:'Keep adding voices to find the next one',on:0}]);[...$('bulk').children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.k===bulk));const it=[];for(let i=0;i<N;i++)if(open(S,i)){const n=S.n[i],k=bulk||Math.max(1,maxBuy(S,i)),c=cost(S,i,k),m=miles(n),lo=m?MILE[m-1]:0,hi=MILE[m];it.push({id:''+i,a:V[i][0][0].toUpperCase()+V[i][0].slice(1)+(n?' '+n:''),b:n?fmt(vprod(S,i)*global(S))+' a second'+(hi?', doubles at '+hi:''):V[i][3],d:(k>1?'+'+k+' for ':'')+fmt(c),on:c<=S.r,p:hi?(n-lo)/(hi-lo):1})}list($('l-voices'),it)}
  if(tab==='key'){txt('keytxt',S.e?'Finish or leave the etude first.':g?'Move the whole song to a new key. Voices, upgrades and resonance reset; you gain harmonics, and each one adds 3% income.':'Earn '+fmt(KEYAT)+' resonance in one key to unlock this. So far: '+fmt(S.run)+'.');txt('modbtn',g?'Change key for '+fmt(g)+' harmonics':'Not yet');$('modbtn').disabled=!g;
   txt('mvh','Movement '+(S.m+1)+', '+mname(S.m));txt('mvt',(M[S.m]?M[S.m][2]:'An encore.')+' Gather '+fmt(goal(S))+' harmonics to finish it. You have gathered '+fmt(S.ht)+'.');$('mvb').style.width=Math.min(100,100*S.ht/goal(S))+'%';$('mvbtn').hidden=S.ht<goal(S);
   txt('hnote',S.ht?fmt(S.h)+' to spend. Spending never lowers your income bonus of +'+fmt(3*S.ht)+'%.':'Your first key change earns some.');
@@ -312,7 +334,7 @@ function ui(){const R=rps(S);txt('r',fmt(S.r));txt('rate',fmt(R)+' resonance a s
  if(tab==='more'){txt('etnote',S.m<1?'Finish the first movement to unlock four hard pieces with permanent rewards.':'Hard pieces with permanent rewards. Starting one resets the current key, and harmonics add no income until it ends.');list($('l-etudes'),S.m<1?[]:E.map(x=>({id:x[0],a:x[1],b:x[2]+' Reach '+fmt(x[3])+'.',d:S.et[x[0]]?'Done':S.e===x[0]?'Playing':x[4],on:!S.et[x[0]]&&(!S.e||S.e===x[0]),done:S.et[x[0]]})));
   const c=Object.keys(S.ach).length;txt('achh','Marks in the score, '+c+' of '+A.length);const nx=A.filter(a=>!S.ach[a[0]]).slice(0,5);list($('l-ach'),nx.map(a=>({id:a[0],flat:1,a:a[1],b:a[2],d:'+2%',on:0,done:1})));
   txt('stats','Played '+dur(S.play)+'. '+fmt(S.all)+' resonance in total, '+fmt(S.taps)+' strikes, best run '+S.best+', '+S.words+' words caught, '+S.mods+' key changes.');$('mvol').value=S.mvol;
-  $('autov').hidden=!(lv(S,'autov')||perk(S,'memory'));$('autou').hidden=!(lv(S,'autou')||perk(S,'memory'));txt('autov','Session player '+(S.av?'on':'off'));txt('autou','Copyist '+(S.au?'on':'off'))}}
+  $('homebtn').hidden=!canHome();$('autov').hidden=!(lv(S,'autov')||perk(S,'memory'));$('autou').hidden=!(lv(S,'autou')||perk(S,'memory'));txt('autov','Session player '+(S.av?'on':'off'));txt('autou','Copyist '+(S.au?'on':'off'))}}
 function pads(){[...$('pads').children].forEach((b,k)=>{b.setAttribute('aria-pressed',!!(S.pat[mixV]>>k&1));b.classList.toggle('now',k===nowStep&&!!S.n[mixV])})}
 /* loop */
 let last=Date.now(),acc=0,uiT=0,bestGain=0;
@@ -322,8 +344,9 @@ function loop(){sched();const n=Date.now(),dt=(n-last)/1000;if(dt<.05)return;las
  if(!word&&S.all>200&&(wordIn-=dt)<=0){const w=WORDS[Math.random()*3|0];if(perk(S,'magnet')&&Math.random()<.5)snag(w);else{word={w,a:0,o:Math.random(),d:Math.random()<.5?1:-1,x:-99,y:0};say('A word is flying past. Catch it.','w')}}
  if(S.run>KEYAT)say('You can change key now. Open the Key tab.','k');
  if((uiT+=dt)>.15){uiT=0;ui()}else if(tab==='mixer')pads()}
-function start(d){let o=null;try{o=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(d&&d.t&&(!o||d.t>=o.t))o=d;if(!adopt(o))adopt(fresh());else{if(S.taps)$('tick').textContent='';away((Date.now()-S.t)/1000)}
+function start(d){const moved=arrive();let o=null;try{o=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(d&&d.t&&(!o||d.t>=o.t))o=d;if(!adopt(o))adopt(fresh());else{if(S.taps)$('tick').textContent='';away((Date.now()-S.t)/1000)}
+ if(HOME&&!S.home){S.home=1;S.seen.inst=1;say('Welcome home. All income ×1.25, for good.')}if(moved&&!HOME){S.seen.moved=1;ask('Your song came with you','Now put Hum on your phone. It’s free, opens full screen, and all your income goes up by a quarter.',[['Install Hum',goHome,1],['Keep playing here',()=>{}]])}
  last=Date.now();ui();setInterval(loop,50);setInterval(save,8000);requestAnimationFrame(draw)}
 addEventListener('pagehide',save);document.addEventListener('visibilitychange',()=>{if(document.hidden)save();else{combo=0;if(syn&&S.snd)syn.ac.resume().catch(()=>{})}});
-start({});
+start({});if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }</script></body></html>
